@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-base text-ink font-sans antialiased;
+    /* faint vertical grain — like the tape has texture, kept very subtle */
+    background-image: radial-gradient(
+      120% 80% at 50% -10%,
+      rgba(232, 163, 61, 0.06),
+      transparent 60%
+    );
+    background-attachment: fixed;
+  }
+
+  /* visible, consistent keyboard focus everywhere */
+  :focus-visible {
+    @apply outline-none ring-2 ring-amber/70 ring-offset-2 ring-offset-base rounded-md;
+  }
+
+  /* monospace numerals should line up like transcript metadata */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background: rgba(232, 163, 61, 0.28);
+    color: #fff;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-amber px-5 py-3
+      text-sm font-medium text-base transition-transform duration-150
+      hover:brightness-105 active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-line
+      bg-transparent px-4 py-2.5 text-sm font-medium text-muted transition-colors duration-150
+      hover:text-ink hover:border-muted/60;
+  }
+
+  .field {
+    @apply w-full rounded-lg border border-transparent bg-surface-2/60 px-3 py-2 text-ink
+      transition-colors duration-150 placeholder:text-muted/60
+      hover:border-line focus:border-amber/60 focus:bg-surface-2;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* thin, quiet scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2c313c transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #2c313c;
+  border-radius: 8px;
+}
